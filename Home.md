@@ -232,7 +232,7 @@ protected function form(User $user)
             'maxlength' => 60,
             'rules' => 'required|max:60',
             'render_value' => function($value) {
-                return $user->getModel()->getFirstName(); // add this method to User model
+                return $this->getModel()->getFirstName(); // add this method to User model
             }
         ],
         'last_name' => [
@@ -241,7 +241,7 @@ protected function form(User $user)
             'maxlength' => 60,
             'rules' => 'required|max:60',
             'render_value' => function($value) {
-                return $user->getModel()->getLastName(); // add this method to User model
+                return $this->getModel()->getLastName(); // add this method to User model
             }
         ],
         ...
