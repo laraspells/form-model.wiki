@@ -80,5 +80,17 @@ Form model tersebut, jika di `render()` menggunakan form template bs3, akan meng
 
 ![Concept: View Structure](https://raw.githubusercontent.com/wiki/laraspells/form-model/img/concept.png)
 
-Dan tentu saja, kamu dapat mengirimkan view data tambahan ke setiap bagian view tersebut, ataupun menggunakan view form ataupun view field buatan kamu sendiri.
+Dan tentu saja, kamu dapat mengirimkan view data tambahan ke setiap bagian view tersebut, ataupun jika kamu ingin menggunakan field khusus yang menggunakan plugin seperti ckeditor, tinymce, input mask, dsb, kamu dapat menambahkan view field type kamu sendiri dan mendaftarkannya pada file konfigurasi, ataupun melalui method `withInputViews`.
+
+Hal yang perlu kamu ketahui selanjutnya, form model memanfaatkan property `exists` (boolean) pada Eloquent. Property exists ini mengindikasikan sebuah model terdapat pada database atau tidak. Form model memanfaatkan property ini untuk menentukan proses yang dilakukan adalah proses create atau proses edit.
+
+Contoh: 
+
+```php
+$this->form(new Product)->render(); // will render form create product
+$this->form(Product::findOrFail(1))->render(); // will render form edit product
+
+$this->form(new Product)->submit($request); // will insert new product
+$this->form(Product::findOrFail(1))->submit($request); // will update product
+```
 
