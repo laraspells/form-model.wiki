@@ -211,3 +211,39 @@ return [
 Jika sudah, jangan lupa simpan.
 
 Setelah itu kamu dapat menggunakan `'input' => 'select2'` pada form model kamu.
+
+#### Menggunakan Field yang Tidak Terdaftar pada Table
+
+Adakalanya, kita memiliki sebuah kolom yang berisi data komposit (gabungan dari beberapa nilai). 
+Misalnya kita memiliki database user yang hanya memiliki kolom `name`, tetapi kita ingin memisahkan inputannya menjadi `first_name` dan `last_name`.
+
+Pada kasus seperti itu, kamu dapat menggunakan method `beforeSave` seperti contoh dibawah ini:
+
+```php
+// file: app/Http/Controllers/UserController.php
+...
+
+protected function form(User $user)
+{
+    return FormModel::make($user, [
+        'first_name' => [
+            'input' => 'text',
+            'label' => 'First Name',
+            'maxlength' => 60,
+            'rules' => 'required|max:60'
+        ],
+        'last_name' => [
+            'input' => 'text',
+            'label' => 'Last Name',
+            'maxlength' => 60,
+            'rules' => 'required|max:60'
+        ],
+        ...
+    ])
+    ->beforeSave(function($user) {
+        $user->name = request('first_name').' '.request('last_name');
+    });
+}
+
+...
+```
