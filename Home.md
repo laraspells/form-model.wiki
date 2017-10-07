@@ -123,7 +123,7 @@ Misalkan kamu ingin menambahkan field type select2 yang menggunakan plugin selec
 ###### 1) Membuat View Field Select2
 
 Buat sebuah file view baru di `resources/views/partials/fields/select2.blade.php`. 
-Karena select2 ini berupa select, kita dapat copy-paste isi dari [field select di form template bs3]().
+Karena select2 ini berupa select, kita dapat copy-paste isi dari [field select di form template bs3](https://github.com/laraspells/form-model/blob/master/src/resources/views/bs3/fields/select.blade.php).
 
 ```php
 @php
