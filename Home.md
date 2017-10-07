@@ -36,7 +36,7 @@ Selanjutnya form model memanfaatkan spesifikasi tersebut untuk melakukan renderi
 
 Untuk melakukan rendering, form model memaksimalkan kemampuan Blade pada laravel, seperti fitur `@include`, `@component`, dsb untuk management view. Untuk contoh bagaimana form model mengelola file viewnya, kamu dapat melihat pada folder form [bs3 ini](https://github.com/laraspells/form-model/tree/master/src/resources/views/bs3).
 
-Untuk lebih mudahnya, perhatikan setup form model dibawah ini:
+Untuk lebih jelasnya, perhatikan setup form model `Product` dibawah ini:
 
 ```php
 // file: app/Http/Controllers/ProductController.php
