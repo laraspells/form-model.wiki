@@ -217,7 +217,7 @@ Setelah itu kamu dapat menggunakan `'input' => 'select2'` pada form model kamu.
 Adakalanya, kita memiliki sebuah kolom yang berisi data komposit (gabungan dari beberapa nilai). 
 Misalnya kita memiliki database user yang hanya memiliki kolom `name`, tetapi kita ingin memisahkan inputannya menjadi `first_name` dan `last_name`.
 
-Pada kasus seperti itu, kamu dapat menggunakan method `beforeSave` seperti contoh dibawah ini:
+Pada kasus seperti itu, kamu dapat menggunakan method `beforeSave`, dan parameter tambahan `render_value` pada field-field tambahan tersebut seperti contoh dibawah ini:
 
 ```php
 // file: app/Http/Controllers/UserController.php
@@ -230,13 +230,19 @@ protected function form(User $user)
             'input' => 'text',
             'label' => 'First Name',
             'maxlength' => 60,
-            'rules' => 'required|max:60'
+            'rules' => 'required|max:60',
+            'render_value' => function($value) {
+                return $user->getModel()->getFirstName(); // add this method to User model
+            }
         ],
         'last_name' => [
             'input' => 'text',
             'label' => 'Last Name',
             'maxlength' => 60,
-            'rules' => 'required|max:60'
+            'rules' => 'required|max:60',
+            'render_value' => function($value) {
+                return $user->getModel()->getLastName(); // add this method to User model
+            }
         ],
         ...
     ])
