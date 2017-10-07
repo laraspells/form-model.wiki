@@ -26,7 +26,7 @@ php artisan vendor:publish --provider=LaraSpells\\FormModel\\ServiceProvider --t
 
 ## Memulai
 
-Untuk sementara, silahkan simak [video ini](https://www.facebook.com/em.sifa/videos/2182987008382294/) untuk melihat alur kerja form model.
+Untuk sementara, silahkan simak [**video ini**](https://www.facebook.com/em.sifa/videos/2182987008382294/) untuk melihat alur kerja form model.
 
 ## Konsep
 
