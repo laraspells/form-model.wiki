@@ -78,7 +78,7 @@ protected function form(Product $product)
 
 Form model tersebut, jika di `render()` menggunakan form template bs3, akan menghasilkan struktur view seperti dibawah ini:
 
-IMAGE HERE
+![Concept: View Structure](https://raw.githubusercontent.com/wiki/laraspells/form-model/img/concept.png)
 
 Dan tentu saja, kamu dapat mengirimkan view data tambahan ke setiap bagian view tersebut, ataupun menggunakan view form ataupun view field buatan kamu sendiri.
 
