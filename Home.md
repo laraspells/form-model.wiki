@@ -94,3 +94,120 @@ $this->form(new Product)->submit($request); // will insert new product
 $this->form(Product::findOrFail(1))->submit($request); // will update product
 ```
 
+## Panduan
+
+#### Set Parameter Field Khusus Proses Create/Update
+
+Misalkan kamu ingin set `readonly` menjadi true pada field `kode_barang` hanya pada saat update. 
+Kamu dapat menggunakan `if_update` seperti contoh di bawah ini:
+
+```php
+'kode_barang' => [
+    'input' => 'text',
+    'label' => 'Kode Barang',
+    'rules' => 'required|unique:barang,kode_barang',
+    'if_update' => [
+        'readonly' => true
+    ]
+]
+```
+
+Dengan begitu, jika kamu sedang melakukan proses update, parameter `readonly` yang bernilai true akan dikirim ke view input text.
+
+Begitu juga dengan parameter khusus create, kamu dapat menggunakan `if_create`.
+
+#### Menambahkan Field Khusus
+
+Misalkan kamu ingin menambahkan field type select2 yang menggunakan plugin select2. Kamu dapat melakukan beberapa tahap berikut:
+
+###### 1) Membuat View Field Select2
+
+Buat sebuah file view baru di `resources/views/partials/fields/select2.blade.php`. 
+Karena select2 ini berupa select, kita dapat copy-paste isi dari [field select di form template bs3]().
+
+```php
+@php
+$id = "input-{$name}";
+$label = isset($label)? $label : ucwords(snake_case(camel_case($name), ' '));
+$required = isset($required)? (bool) $required : false;
+$empty_option = isset($empty_option)? $empty_option : 'Pick '.$label;
+$value = isset($value)? $value : '';
+@endphp
+
+@component('form-model::bs3.fields.wrapper', [
+  'name' => $name, 
+  'label' => $label,
+  'required' => $required
+])
+
+  @if(isset($groupLeft) OR isset($groupRight))
+    <div class="input-group">
+    {!! $groupLeft or '' !!}
+  @endif
+
+  <select
+    class="form-control select2"
+    name="{{ $name }}"
+    id="{{ $id }}"
+    {{ $required? 'required' : '' }}>
+    @if($empty_option)
+    <option value="">{{ $empty_option }}</option>
+    @endif
+    @foreach($options as $option)
+      @if(isset($option['options']))
+        <optgroup label="{{ $option['label'] }}" {!! isset($option['attributes'])? html_attributes($option['attributes']) : "" !!}>
+          @foreach($option['options'] as $opt)
+          <option value="{{ $opt['value'] }}" {{ $value == $opt['value']? 'selected' : '' }} {!! isset($opt['attributes'])? html_attributes($opt['attributes']) : "" !!}>{{ $opt['label'] }}</option>
+          @endforeach
+        </optgroup>
+      @else
+        <option value="{{ $option['value'] }}" {{ $value == $option['value']? 'selected' : '' }} {!! isset($option['attributes'])? html_attributes($option['attributes']) : "" !!}>{{ $option['label'] }}</option>
+      @endif
+    @endforeach
+  </select>
+
+  @if(isset($groupLeft) OR isset($groupRight))
+    {!! $groupRight or '' !!}
+    </div>
+  @endif
+
+@endcomponent
+
+@css('vendor/admin-lte/plugins/select2/select2.min.css')
+@js('vendor/admin-lte/plugins/select2/select2.min.js')
+@script('init-select2')
+<script>
+  $('select.select2').select2({})
+</script>
+@endscript
+```
+
+> Directive `@css`, `@js`, dan `@script` merupakan directive khusus dari komponen [asset-collector](https://github.com/laraspells/asset-collector). Directive tersebut berfungsi untuk mendaftarkan file css, js, dan kode javascript, dan mencegahnya agar tidak duplikat semisal kamu menggunakan lebih dari satu field `select2` pada form kamu.
+
+###### 2) Mendaftarkan Field Select2 Pada Konfigurasi
+
+Buka file `config/form-model.php`. Jika tidak ada, silahkan [publish](#publish-konfigurasi-opsional) terlebih dahulu.
+
+Kemudian tambahkan baris berikut:
+
+```php
+return [
+
+    'default_form' => 'bs3',
+
+    'forms' => [
+        'bs3' => [
+            'form' => 'form-model::bs3.form',
+            'inputs' => [
+                ...
+                'select2' => 'partials.fields.select2', // << tambahkan ini
+            ]
+        ]
+    ]
+
+];
+```
+
+Jika sudah, jangan lupa simpan.
+
+Setelah itu kamu dapat menggunakan `'input' => 'select2'` pada form model kamu.
