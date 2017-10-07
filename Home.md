@@ -241,7 +241,8 @@ protected function form(User $user)
         ...
     ])
     ->beforeSave(function($user) {
-        $user->name = request('first_name').' '.request('last_name');
+        $req = $this->getRequest();
+        $user->name = $req->get('firsts_name').' '.$req->get('last_name');
     });
 }
 
