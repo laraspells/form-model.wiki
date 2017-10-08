@@ -30,11 +30,13 @@ Untuk sementara, silahkan simak [**video ini**](https://www.facebook.com/em.sifa
 
 ## Konsep
 
+Untuk dapat lebih memahami potensi dan batasan form model, kamu perlu mengetahui bagaimana form model bekerja.
+
 Pada dasarnya form model hanyalah sebuah objek yang menampung spesifikasi formulir pada (eloquent) model tertentu yang ingin dilakukan proses create atau update. Spesifikasi-spesifikasi ini didefinisikan melalui array dan method-method yang telah disediakan.
 
 Selanjutnya form model memanfaatkan spesifikasi tersebut untuk melakukan rendering dan submitting (proses create/update model).
 
-Untuk melakukan rendering, form model memaksimalkan kemampuan Blade pada laravel, seperti fitur `@include`, `@component`, dsb untuk management view. Untuk contoh bagaimana form model mengelola file viewnya, kamu dapat melihat pada folder form [bs3 ini](https://github.com/laraspells/form-model/tree/master/src/resources/views/bs3).
+Untuk melakukan rendering, form model memaksimalkan kemampuan Blade pada laravel, khususnya fitur `@include`, `@component`, dsb untuk management view. Untuk contoh bagaimana form model mengelola file viewnya, kamu dapat melihat pada folder form [bs3 ini](https://github.com/laraspells/form-model/tree/master/src/resources/views/bs3).
 
 Untuk lebih jelasnya, perhatikan setup form model `Product` dibawah ini:
 
@@ -254,3 +256,6 @@ protected function form(User $user)
 
 ...
 ```
+
+> Parameter `render_value` berfungsi untuk set nilai yang akan di render ke view field.
+  Sedangkan `beforeSave` digunakan untuk set callback yang akan dieksekusi tepat sebelum eloquent model melakukan method `save()`.
